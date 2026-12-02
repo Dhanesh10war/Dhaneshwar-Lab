@@ -63,7 +63,10 @@ export const Navbar: React.FC = () => {
           aria-label="Primary Navigation"
         >
           {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
+            const isActive =
+              item.path === '/lab'
+                ? location.pathname === '/lab' || location.pathname.startsWith('/projects')
+                : location.pathname === item.path;
             return (
               <Link
                 key={item.path}

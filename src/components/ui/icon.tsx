@@ -32,6 +32,7 @@ import {
   Users,
   TrendingUp,
   ArrowRight,
+  ArrowLeft,
   ArrowUpRight,
   ExternalLink,
   Download,
@@ -45,6 +46,16 @@ import {
   MessageSquare,
   Share2,
   GitBranch,
+  Scissors,
+  Calculator,
+  Grid3x3,
+  FileCode2,
+  Lock,
+  Gauge,
+  Rocket,
+  Eye,
+  Terminal,
+  SlidersHorizontal,
   LucideIcon,
 } from 'lucide-react';
 
@@ -142,6 +153,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 
   // Interface Actions & Status Indicators
   'arrow-right': ArrowRight,
+  'arrow-left': ArrowLeft,
   'arrow-up-right': ArrowUpRight,
   'external-link': ExternalLink,
   download: Download,
@@ -156,6 +168,16 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'check-circle-2': CheckCircle2,
   'message-square': MessageSquare,
   chat: MessageSquare,
+  eye: Eye,
+  scissors: Scissors,
+  calculator: Calculator,
+  'grid-3x3': Grid3x3,
+  'file-code-2': FileCode2,
+  lock: Lock,
+  gauge: Gauge,
+  rocket: Rocket,
+  terminal: Terminal,
+  'sliders-horizontal': SlidersHorizontal,
 };
 
 export type IconName = keyof typeof ICON_MAP;

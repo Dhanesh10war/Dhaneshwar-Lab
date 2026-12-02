@@ -24,6 +24,7 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
       autoResize: true,
+      allowNestedScroll: true,
     });
     lenisRef.current = lenis;
 

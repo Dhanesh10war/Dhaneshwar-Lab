@@ -44,6 +44,55 @@ export interface PersonalInfo {
   };
 }
 
+export interface ProjectProblemRow {
+  painPoint: string;
+  rootCause: string;
+  solution: string;
+}
+
+export interface ProjectTradeoff {
+  id: string;
+  title: string;
+  decision: string;
+  rationale: string;
+  guardrail: string;
+}
+
+export interface ProjectCapability {
+  id: string;
+  title: string;
+  summary: string;
+  details: string[];
+  icon: string;
+}
+
+export interface ProjectOutcome {
+  category: string;
+  headline: string;
+  details: string;
+  metricBadge: string;
+}
+
+export interface ProjectSurface {
+  route: string;
+  title: string;
+  description: string;
+}
+
+export interface ProjectCaseStudy {
+  role: string;
+  version: string;
+  license: string;
+  executivePitch: string;
+  problems: ProjectProblemRow[];
+  tradeoffs: ProjectTradeoff[];
+  capabilities: ProjectCapability[];
+  outcomes: ProjectOutcome[];
+  surfaces: ProjectSurface[];
+  distributionAssets: string[];
+  nextHorizon: string[];
+}
+
 export interface ProjectItem {
   id: string;
   category: 'products' | 'works' | 'designs' | 'research';
@@ -51,12 +100,16 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   badge?: string;
+  role?: string;
   year: string;
   metrics?: { label: string; value: string }[];
   tags: string[];
   link?: string;
+  image?: string;
+  highlights?: string[];
   featured?: boolean;
   accentColor?: string;
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface WritingItem {

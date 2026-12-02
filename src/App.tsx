@@ -12,6 +12,7 @@ import { HomePage } from './pages/HomePage';
 import { LabPage } from './pages/LabPage';
 import { AboutPage } from './pages/AboutPage';
 import { ConnectPage } from './pages/ConnectPage';
+import { CaseStudyPage } from './pages/CaseStudyPage';
 
 export function App() {
   const location = useLocation();
@@ -43,6 +44,14 @@ export function App() {
                 element={
                   <PageTransition>
                     <LabPage />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/projects/:id"
+                element={
+                  <PageTransition>
+                    <CaseStudyPage />
                   </PageTransition>
                 }
               />

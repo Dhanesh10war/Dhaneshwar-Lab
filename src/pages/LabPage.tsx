@@ -7,11 +7,16 @@ import { Icon, IconName } from '../components/ui/icon';
 import { PERSONAL_INFO } from '../data/portfolio-data';
 import { LabMatrixCanvas } from '../components/LabMatrixCanvas';
 import { Interactive3DCard } from '../components/Interactive3DCard';
+import { BentoGrid } from '../components/BentoGrid';
+import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { ProjectItem } from '../types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export const LabPage: React.FC = () => {
   const [selectedTag, setSelectedTag] = useState<string>('all');
+  const [projectCategory, setProjectCategory] = useState<string>('all');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -210,30 +215,17 @@ export const LabPage: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      {/* Lab Registry Architecture Notice (Governance Compliant) */}
-      <section className="rounded-[2.5rem] bg-[#0d0e12] border border-white/[0.08] p-8 md:p-12 relative overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-8">
-            <div className="flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-[#86868b] mb-3">
-              <Icon name="folder-archive" size="action" className="text-blue-400" />
-              <span>Verified Releases Architecture</span>
-            </div>
-            <h3 className="text-2xl font-semibold text-white tracking-tight mb-3">
-              Future Projects & Ventures
-            </h3>
-            <p className="text-sm text-[#86868b] leading-relaxed max-w-2xl font-normal">
-              Per the Lab's release governance, this section will host software products, research publications, and open-source systems as they evolve from conceptual discovery into validated releases.
-            </p>
-          </div>
+      {/* Verified Shipped Releases */}
+      <BentoGrid
+        onSelectProject={setSelectedProject}
+        selectedCategory={projectCategory}
+        onCategoryChange={setProjectCategory}
+      />
 
-          <div className="md:col-span-4 flex md:justify-end">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-white">
-              <Icon name="check-circle-2" size="action" className="text-emerald-400" />
-              <span>Registry Architecture Ready</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 };

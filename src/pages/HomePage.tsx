@@ -1,18 +1,23 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Icon } from '../components/ui/icon';
-import { PERSONAL_INFO } from '../data/portfolio-data';
+import { PERSONAL_INFO, PROJECTS } from '../data/portfolio-data';
 import { SpatialCanvas } from '../components/SpatialCanvas';
 import { Interactive3DCard } from '../components/Interactive3DCard';
+import { FeaturedProjectSection } from '../components/FeaturedProjectSection';
+import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { ProjectItem } from '../types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export const HomePage: React.FC = () => {
   const pinnedStoryRef = useRef<HTMLDivElement>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const featuredProject = PROJECTS.find((p) => p.featured) ?? PROJECTS[0];
 
   useGSAP(
     () => {
@@ -267,6 +272,14 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Featured Flagship Release Showcase */}
+      {featuredProject && (
+        <FeaturedProjectSection
+          project={featuredProject}
+          onInspect={setSelectedProject}
+        />
+      )}
+
       {/* Lab Focus Preview Section with 3D Tilt Cards */}
       <section className="py-24 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -335,6 +348,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 };

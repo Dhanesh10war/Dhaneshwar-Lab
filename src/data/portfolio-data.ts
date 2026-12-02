@@ -135,6 +135,32 @@ export const PROJECTS: ProjectItem[] = [
       license: 'MIT',
       executivePitch:
         'ChunkLens solves a critical blind spot in Retrieval-Augmented Generation (RAG) engineering: developers tune chunk sizes and overlap blindly in scripts, only discovering mid-sentence context shear, broken markdown or table structures, and token-cost bloat after paying to embed and index documents into a vector database. ChunkLens delivers an instant, zero-egress in-browser diagnostic workbench paired with a 29-lesson interactive RAG Academy.',
+      kpis: [
+        {
+          label: 'Verification Depth',
+          value: '433 Tests',
+          sublabel: 'Across 44 automated suites',
+          accent: 'default',
+        },
+        {
+          label: 'Entry Bundle',
+          value: '12.58 kB gz',
+          sublabel: '36.57 kB raw entry chunk',
+          accent: 'default',
+        },
+        {
+          label: 'Interactive Learning',
+          value: '29 Lessons',
+          sublabel: 'RAG Academy modules M0 to M8',
+          accent: 'default',
+        },
+        {
+          label: 'Data Privacy',
+          value: '0 Server Egress',
+          sublabel: '100% browser Web Worker & WASM',
+          accent: 'emerald',
+        },
+      ],
       problems: [
         {
           painPoint: 'Silent Retrieval Degradation',

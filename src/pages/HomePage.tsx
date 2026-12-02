@@ -204,7 +204,7 @@ export const HomePage: React.FC = () => {
             {/* Vertical Progress Tracker */}
             <div className="relative pl-6 space-y-6">
               <div className="absolute left-2 top-2 bottom-2 w-0.5 bg-white/[0.08]">
-                <div className="story-progress-fill w-full bg-gradient-to-b from-blue-400 via-purple-400 to-emerald-400 h-0 transition-all duration-100" />
+                <div className="story-progress-fill w-full bg-gradient-to-b from-blue-400 via-purple-400 to-emerald-400 h-0" />
               </div>
 
               <div className="story-step-indicator text-xs font-semibold tracking-wider uppercase text-white border-l-2 border-blue-400 pl-4 py-1 transition-colors">

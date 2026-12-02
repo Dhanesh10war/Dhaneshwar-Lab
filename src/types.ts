@@ -79,11 +79,19 @@ export interface ProjectSurface {
   description: string;
 }
 
+export interface ProjectKpi {
+  label: string;
+  value: string;
+  sublabel: string;
+  accent?: 'default' | 'emerald' | 'sky';
+}
+
 export interface ProjectCaseStudy {
   role: string;
   version: string;
   license: string;
   executivePitch: string;
+  kpis?: ProjectKpi[];
   problems: ProjectProblemRow[];
   tradeoffs: ProjectTradeoff[];
   capabilities: ProjectCapability[];

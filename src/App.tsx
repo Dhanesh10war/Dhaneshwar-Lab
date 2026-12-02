@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/Navbar';
@@ -9,10 +9,19 @@ import { SmoothScroll } from './components/SmoothScroll';
 import { BrandedPreloader } from './components/BrandedPreloader';
 
 import { HomePage } from './pages/HomePage';
-import { LabPage } from './pages/LabPage';
-import { AboutPage } from './pages/AboutPage';
-import { ConnectPage } from './pages/ConnectPage';
-import { CaseStudyPage } from './pages/CaseStudyPage';
+
+const LabPage = lazy(() =>
+  import('./pages/LabPage').then((m) => ({ default: m.LabPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ConnectPage = lazy(() =>
+  import('./pages/ConnectPage').then((m) => ({ default: m.ConnectPage }))
+);
+const CaseStudyPage = lazy(() =>
+  import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage }))
+);
 
 export function App() {
   const location = useLocation();
@@ -29,8 +38,9 @@ export function App() {
         <Navbar />
 
         <main className="flex-1">
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
+          <Suspense fallback={<div className="min-h-screen bg-black" />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
               <Route
                 path="/"
                 element={
@@ -79,8 +89,9 @@ export function App() {
                   </PageTransition>
                 }
               />
-            </Routes>
-          </AnimatePresence>
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
         </main>
 
         {/* Respectful Clean Footer */}

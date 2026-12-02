@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from './ui/icon';
@@ -11,17 +11,26 @@ interface ProjectDetailModalProps {
 }
 
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (project) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      requestAnimationFrame(() => {
+        dialogRef.current?.focus();
+      });
     }
     return () => {
       document.body.style.overflow = 'auto';
       window.removeEventListener('keydown', handleKeyDown);
+      if (project && previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -50,6 +59,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
           {/* Modal Container */}
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
@@ -61,7 +72,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               duration: MOTION_TOKENS.duration.base,
               ease: MOTION_TOKENS.ease.out,
             }}
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-[2rem] bg-[#121214] border border-white/[0.15] p-8 md:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.8)] z-10 text-white"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-[2rem] bg-[#121214] border border-white/[0.15] p-8 md:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.8)] z-10 text-white outline-none"
           >
             {/* Close Button */}
             <button

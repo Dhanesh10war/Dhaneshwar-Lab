@@ -131,36 +131,32 @@ export const CaseStudyPage: React.FC = () => {
       </header>
 
       {/* KPI Strip */}
-      <section className="cs-reveal grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        <div className="rounded-2xl bg-[#121214] border border-white/[0.08] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1">
-            Verification Depth
-          </div>
-          <div className="text-2xl font-bold text-white tracking-tight">433 Tests</div>
-          <div className="text-xs text-[#86868b] mt-1">Across 44 automated suites</div>
-        </div>
-        <div className="rounded-2xl bg-[#121214] border border-white/[0.08] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1">
-            Entry Bundle
-          </div>
-          <div className="text-2xl font-bold text-white tracking-tight">12.58 kB gz</div>
-          <div className="text-xs text-[#86868b] mt-1">36.57 kB raw entry chunk</div>
-        </div>
-        <div className="rounded-2xl bg-[#121214] border border-white/[0.08] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1">
-            Interactive Learning
-          </div>
-          <div className="text-2xl font-bold text-white tracking-tight">29 Lessons</div>
-          <div className="text-xs text-[#86868b] mt-1">RAG Academy modules M0 to M8</div>
-        </div>
-        <div className="rounded-2xl bg-[#121214] border border-white/[0.08] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1">
-            Data Privacy
-          </div>
-          <div className="text-2xl font-bold text-emerald-400 tracking-tight">0 Server Egress</div>
-          <div className="text-xs text-[#86868b] mt-1">100% browser Web Worker & WASM</div>
-        </div>
-      </section>
+      {cs.kpis && cs.kpis.length > 0 && (
+        <section className="cs-reveal grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          {cs.kpis.map((kpi, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl bg-[#121214] border border-white/[0.08] p-5"
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#6e6e73] mb-1">
+                {kpi.label}
+              </div>
+              <div
+                className={`text-2xl font-bold tracking-tight ${
+                  kpi.accent === 'emerald'
+                    ? 'text-emerald-400'
+                    : kpi.accent === 'sky'
+                    ? 'text-sky-400'
+                    : 'text-white'
+                }`}
+              >
+                {kpi.value}
+              </div>
+              <div className="text-xs text-[#86868b] mt-1">{kpi.sublabel}</div>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* Product Workbench Showcase */}
       {project.image && (

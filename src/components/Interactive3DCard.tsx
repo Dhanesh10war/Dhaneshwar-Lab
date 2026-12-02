@@ -56,7 +56,7 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
       >
         {/* Dynamic Glow Aura */}
         <div
-          className={`absolute -top-32 -right-32 w-80 h-80 rounded-full bg-gradient-to-br ${glowColor} blur-3xl opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 pointer-events-none`}
+          className={`absolute -top-32 -right-32 w-80 h-80 rounded-full bg-gradient-to-br ${glowColor} blur-3xl opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-[opacity,transform] duration-500 pointer-events-none`}
         />
 
         <div style={{ transform: 'translateZ(20px)' }} className="relative z-10 h-full flex flex-col justify-between">
